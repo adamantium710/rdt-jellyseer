@@ -1,6 +1,6 @@
 # The Ultimate Proxmox & NAS Media Server Guide
 
-## A Comprehensive Guide to Building a Fully Automated Media Server Ecosystem
+## A Comprehensive Guide to Building a Fully Automated Media Server Ecosystem (Jellyfin, Jellyseer, rdt-client, Prowlarr, Radarr and Sonarr)
 
 ---
 
@@ -27,7 +27,7 @@ Understanding how the applications work together is key. Here is the chain of co
 1.  [**Jellyseerr**](https://jellyseerr.dev/): The "storefront" for your media server. A user browses for a movie or TV show on its user-friendly interface and clicks "Request."
 2.  [**Sonarr**](https://sonarr.tv/) / [**Radarr**](https://radarr.video/): Jellyseerr forwards the approved request to the appropriate manager. Sonarr (for TV shows) or Radarr (for movies) takes over. Its job is to find the requested media file.
 3.  [**Prowlarr**](https://prowlarr.com/): Sonarr/Radarr queries Prowlarr, which acts as a master indexer manager. Prowlarr searches all the torrent sites you've configured and returns a list of matching results.
-4.  [**rdt-client**](https://github.com/rogerfar/rdt-client): Sonarr/Radarr chooses the best result and sends the `.torrent` file to `rdt-client`. `rdt-client` then sends this to the Real-Debrid cloud service for high-speed, anonymous downloading. Once complete, `rdt-client` downloads the final file from Real-Debrid into your `Downloads` share.
+4.  [**rdt-client**](https://github.com/rogerfar/rdt-client): A fantastic repo, which then allows Sonarr/Radarr chooses the best result and sends the `.torrent` file to `rdt-client`. `rdt-client` then sends this to the Real-Debrid cloud service for high-speed, anonymous downloading. Once complete, `rdt-client` downloads the final file from Real-Debrid into your `Downloads` share.
 5.  **Import & Cleanup:** Sonarr/Radarr detect the completed download, rename it to a clean, standardized format, and move it to your permanent `Movies` or `Series` library. They then instruct `rdt-client` to delete the original from the `Downloads` folder to save space.
 6.  [**Proxmox**](https://www.proxmox.com/en/): The underlying hypervisor that makes running all these separate services possible.
 7.  [**QNAP NAS (or similar)**](https://www.qnap.com/): The central storage that holds all the files.
